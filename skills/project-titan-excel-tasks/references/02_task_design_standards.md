@@ -55,7 +55,7 @@ The checklist from the task guide, section 8. Each item is a screening question 
 - A single obvious method with no judgement in it.
 - An edit so small that nothing flows through.
 - A trick rather than a job: hidden white-font inputs, meaningless tab names, a ban on a normal function.
-- Inputs or prompt made or altered with AI.
+- Inputs or a prompt that are not the expert's own work. Producing them with AI assistance is allowed; material the expert cannot stand behind is not.
 - Material the expert does not have permission to share, or that is not sanitised.
 - A dependency on something that cannot be returned, such as a separate script, when only a workbook can come back.
 - Failures that are all minor. If the only things the expert can find are small, the task is not hard enough.

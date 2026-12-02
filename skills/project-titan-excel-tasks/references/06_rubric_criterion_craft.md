@@ -107,4 +107,4 @@ These are starting points, not targets. Add a criterion only when it covers an i
 
 ## A note on voice
 
-The rubric guide says reviewers check for AI-written criteria. Drafted criteria are fine to work from; read each one back and put it in the words you would use with a colleague before you submit, so the set reads as one person's.
+The rubric guide allows criteria drafted with AI assistance, the submitted set included, as long as they are the expert's own and the expert submits them. Read each one back and put it in the words you would use with a colleague before you submit, so the set reads as one person's.

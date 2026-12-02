@@ -1,11 +1,11 @@
 ---
-description: Project Titan / Aptura Excel Task Copilot — load the Titan skill for task and rubric work
+description: Project Titan Excel Task Copilot — load the Titan skill for task and rubric work
 alwaysApply: true
 ---
 
 # Project Titan Excel Tasks
 
-This workspace also holds the Project Titan framework: Aptura benchmark tasks in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria scoring each model's attempt.
+This workspace also holds the Project Titan framework: benchmark tasks in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria scoring each model's attempt.
 
 When the user asks for Titan task screening, a prompt check, a file or sanitisation sweep, a model failure hunt, rubric drafting, a rubric audit, a tagging or coverage check, a rubric stress test, or the final QA pass before submission:
 

@@ -1,6 +1,6 @@
 # 13 · Human voice: making everything read as expert-built
 
-Every surface of a Titan task is read by someone deciding whether a practitioner made it: the prompt, the input workbooks and documents, the scenario, the criteria, and anything the expert writes back. Reviewers check for AI language, and the tells are consistent enough to list. This reference is applied at every stage, not only when prose is being written.
+Every surface of a Titan task is read by someone deciding whether a practitioner made it: the prompt, the input workbooks and documents, the scenario, the criteria, and anything the expert writes back. AI assistance is allowed throughout, up to and including the version submitted, provided the work is the expert's own; what has to hold is that it reads that way, and the tells that give a draft away are consistent enough to list. This reference is applied at every stage, not only when prose is being written.
 
 The target is not "polished". It is **a file and a message that look like they came out of someone's working week**.
 
