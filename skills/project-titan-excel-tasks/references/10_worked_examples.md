@@ -155,7 +155,7 @@ Dates get the same treatment. Thirty days from 26 November is Saturday 26 Decemb
 | Unreconciled items | Flagging is enough where disclosure genuinely does not exist; say so explicitly |
 | Platform field said three tabs; the workbook has four | Every platform field has to match the file |
 | Sale allocation acceptance | Where several allocations are defensible, the criterion defines the feasible set |
-| AI-generated content | Figures traced to filings, but labels, notes and the supporting write-up were model-written; they were compressed to terse working notes and generator fingerprints cleared. If the requirement is read literally, a person rewrites the note text — structure, formulas and figures do not change |
+| Content that did not read as the expert's own | Figures traced to filings, but labels, notes and the supporting write-up read as generated; they were compressed to terse working notes and generator fingerprints cleared. AI assistance in drafting them is allowed, the submitted version included — what the expert owns and sends has to sound like them |
 
 ## Validation before shipping
 

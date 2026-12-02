@@ -28,7 +28,7 @@ House style counts as a choice. Firms differ on input colours and summary layout
 
 ## The three rules
 
-- **4.1 It has to read like a real message.** A real set of instructions from someone in the field, in their voice. The guide's wording is to write it without AI, and reviewers check for the tells: hedged phrasing, uniform list structure, no voice. Draft it however suits, then read it back as the person who would have sent it.
+- **4.1 It has to read like a real message.** A real set of instructions from someone in the field, in their voice. The guide allows AI assistance in writing it, the submitted version included; what it asks is that the prompt is the expert's own and sounds like them, not like hedged phrasing, uniform list structure and no voice. Draft it however suits, then read it back as the person who would have sent it.
 - **4.2 One prompt.** Everything else the model needs goes in the files.
 - **4.3 Any length is fine; vague is not.** Titan wants a mix of short and long prompts. Whatever the length, nothing the answer depends on is left out.
 
@@ -66,7 +66,7 @@ Every sentence is context, a constraint, or a choice the answer depends on: mini
 4. Look for the trap being named. Any sentence that warns about a conflict, a gap or an oddity in the files removes the difficulty.
 5. Look for the method being named. Functions, formula patterns, tab layouts, colour conventions that are not genuinely house rules.
 6. Check the deliverable. Format, and whether anything is asked for that cannot be returned in it.
-7. Check it reads as human. Hedged, listy, uniformly structured prose with no voice is what AI-written prompts look like, and reviewers check for it.
+7. Check it reads as human. AI help in drafting is allowed right through to the submitted version, but hedged, listy, uniformly structured prose with no voice does not read as a message from someone in the field, so the prompt has to end up sounding like the expert.
 
 ## What a prompt finding looks like
 

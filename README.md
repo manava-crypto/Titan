@@ -1,6 +1,6 @@
 # Project Titan — Excel Task Authoring Framework
 
-Project Titan is an Aptura programme in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria that scores each model's attempt. This repository is the operating kit for that work: an agent, a skill, seven stage commands and thirteen references, built from the Titan task guide, the Titan rubric guide and the Excel rubric one-pager, with the Stellantis credit model repair as the worked fix-task example.
+Project Titan is a programme in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria that scores each model's attempt. This repository is the operating kit for that work: an agent, a skill, seven stage commands and thirteen references, built from the Titan task guide, the Titan rubric guide and the Excel rubric one-pager, with the Stellantis credit model repair as the worked fix-task example.
 
 ## How Titan works
 
@@ -17,7 +17,7 @@ An AI grader then opens each workbook, recalculates it, reads the reply, and mar
 
 ### The pipeline
 
-Task side: the expert proposes the task → Aptura screens it → the expert builds it on the task platform → the models run it → the expert writes the rubric → review and final QA.
+Task side: the expert proposes the task → the programme screens it → the expert builds it on the task platform → the models run it → the expert writes the rubric → review and final QA.
 
 Rubric side: the expert submits the rubric → a second reviewer rebuilds their numbers and tries the rubric on broken copies of the best output → the expert changes what comes back → final QA → task complete.
 

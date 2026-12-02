@@ -18,7 +18,7 @@ The task is only as good as the expert's idea of good. Anything the rubric does 
 Task side, from the task guide:
 
 1. The expert proposes the task.
-2. Aptura screens it.
+2. The programme screens it.
 3. The expert builds it on the task platform.
 4. The models run it.
 5. The expert writes the rubric.
@@ -60,7 +60,7 @@ The universal list in reference 07 is what the first two layers already handle o
 
 For the task:
 
-- The prompt, written by the expert without AI.
+- The prompt, the expert's own and in their voice; AI assistance in drafting it is allowed, including on the version submitted.
 - The input files, sanitised, with the source of each one stated.
 - The scenario: who needs this, what exists, what changed, what they expect back.
 - Three to five headline checks, each with its source, period or scenario and an agreed tolerance.

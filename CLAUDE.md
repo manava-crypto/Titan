@@ -1,6 +1,6 @@
-# Project Titan / Aptura — Excel Task Authoring
+# Project Titan — Excel Task Authoring
 
-This repository is the operating framework for the Project Titan Excel Task Copilot. Titan is the Aptura programme in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria that scores each model's attempt. Its stages are task screening, the build, the model run, the rubric, and final QA.
+This repository is the operating framework for the Project Titan Excel Task Copilot. Titan is the programme in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria that scores each model's attempt. Its stages are task screening, the build, the model run, the rubric, and final QA.
 
 ## Route stage work to the agent
 

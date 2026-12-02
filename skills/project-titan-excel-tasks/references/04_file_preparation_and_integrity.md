@@ -25,7 +25,7 @@ Messy is good: an export with new codes, a late adjustment, a changed template. 
 
 ## 7.4 Keep the inputs the expert's own
 
-The guide's wording is that AI should not create or alter inputs, files or the prompt, and that reviewers check for it. In practice what matters at review is that the inputs read as a real export from real work: the expert's own figures, their field's codes and conventions, the mess a live file carries. Drafting help is fine; synthetic-looking data is what gets spotted. The signs reviewers read as generated are in the sweep below.
+The guide allows AI assistance with the inputs, the files and the prompt, the versions finally submitted included, as long as the work is the expert's own and they submit it. What matters at review is that the inputs read as a real export from real work: the expert's own figures, their field's codes and conventions, the mess a live file carries. Synthetic-looking data is what gets spotted. The signs that read as generated are in the sweep below.
 
 ## 7.5 Use the Excel features and tools the job needs
 
