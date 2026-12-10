@@ -109,6 +109,23 @@ In Claude Code, open this repository, type the stage command and attach the pack
 
 Elsewhere, the skill and its references are self-contained: point any agent at `skills/project-titan-excel-tasks/SKILL.md` and it will load what each stage needs. For Cursor, `rules/project-titan-excel-tasks.mdc` applies automatically.
 
+## Horizon Vertical Data (Investment Finance)
+
+A second kit in this repository supports Horizon, where a writer builds one problem at a time: a problem statement, a small data room of purchased files, a Ground Truth (GT) a senior reviewer would sign off on, and grader guidance an AI grader uses to score each model run against the GT. A problem works when the runs average below 60% with a real spread (say 20 to 85% across ten runs), and the difficulty comes from the data and the premise rather than from tricks or wording. Test Grader must score the GT at 90 or above before a job, and 97 to 100 means the guidance is loose enough to leak the answer.
+
+| Stage | Command | What it does |
+|---|---|---|
+| Idea screening | `/horizon-idea-check` | Real job and materials, the judgement call, five to eight failure modes, fairness, banned tricks, re-skins |
+| Problem statement | `/horizon-statement` | Drafts or checks the manager's request: deliverable, format, scope, method choices, defined terms, exact file names |
+| Data room and GT | `/horizon-files-check` | Keeps the room small and realistic, rebuilds the GT's figures, traces every GT requirement to the statement |
+| Grader guidance draft | `/horizon-grading-write` | Three parts: deliverable graded, things that matter, critical flags; nothing from the keep-out list |
+| Grader guidance audit | `/horizon-grading-check` | KEEP, REWRITE or DROP per check, the wrong-work test, missing checks, a clean block to paste |
+| Test Grader and Quality Report | `/horizon-test-grader` | Reads the grader's reasoning, fixes the guidance, and sorts findings into Accept, Reject with evidence, or Anthropic only |
+| Run review | `/horizon-run-review` | Average and spread, the step each low run broke, grader versus model versus tooling, the pass or fail prediction |
+| Close-out | `/horizon-close-out` | Critical Error Note, grader feedback, error analysis and preference pairs, after the team lead's go-ahead |
+
+Files: `.claude/agents/horizon-vertical-data.md`, `.claude/commands/horizon-*.md`, `rules/horizon-vertical-data.mdc`, and `skills/horizon-vertical-data/` with `SKILL.md` and twelve references (workflow; problem design; statement standards; data room and GT; how models fail; grader guidance craft; Test Grader and Quality Report; templates; the onboarding mock worked example; checklists; human voice; close-out write-ups). Built from the Horizon onboarding guide for Vertical Data Investment Finance (Q4), the mock problem guide, and the lessons from taking the onboarding mock through Test Grader. The mock example keeps the shape and leaves out the case's company, files and figures, which the assessment asks candidates to keep confidential.
+
 ## Sources
 
 Built from the Titan task guide (eight sections: the idea, a good task, task types, the prompt, example, model failures, files, before you submit), the Titan rubric guide (nine sections: what a rubric is, five habits, what good looks like, four steps, find the failures, write each criterion, tag each criterion, good versus bad, before you submit), and the Excel failures and good rubrics one-pager (five failure areas, good versus weak criteria, the two criterion types, how many criteria). The Stellantis credit model repair supplies the worked fix-task example and the screening lessons in reference 11.

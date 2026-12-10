@@ -1,0 +1,20 @@
+---
+description: Horizon Vertical Data Problem Copilot — load the Horizon skill for problem, statement and grader guidance work
+alwaysApply: true
+---
+
+# Horizon Vertical Data Problems
+
+This workspace also holds the Horizon Vertical Data framework (Investment Finance): a writer builds one problem at a time, with a problem statement, a small data room, a Ground Truth (GT) and grader guidance an AI grader uses to score each model run against the GT.
+
+When the user asks for Horizon idea screening, a problem statement, a data room or GT check, grader guidance drafting or an audit, Test Grader or Quality Report triage, a job run review, a pass or fail prediction, or the close-out write-ups:
+
+1. Read and follow `skills/horizon-vertical-data/SKILL.md` immediately.
+2. Before any verdict, load from `skills/horizon-vertical-data/references/` the stage's template in `08_output_templates.md`, `06_grader_guidance_craft.md`, `11_human_voice_and_ai_tells.md`, and whichever others the stage needs: 02 and 05 for ideas, 03 and 04 for the statement and files, 07 for scores and findings, 09 for the worked example, 10 for the checklists, 12 for close-out.
+3. Read every supplied file in full, and open each workbook twice, formulas and cached values. Rebuild every figure the problem turns on from the data room, never from the GT's cells. Mark anything you cannot check PENDING INPUT.
+4. The statement is a manager's request to an analyst: deliverable, format, file name, scope, every method choice that moves a number, every term defined, files by exact name. No data tables, no hints at what is graded, no reasoning spelt out, no two instructions that cannot both hold.
+5. Grader guidance has three parts: deliverable graded, things that matter, critical flags. Each check is a property the GT passes, targets one failure, points to where it sits in the GT, and is tied to something the statement asks for. Nothing from the keep-out list: no scoring arithmetic, scale positions, gates, ladders, weighting, meta-rules, long GT restatements or forecasts.
+6. Test Grader must score the GT 90 or more; 97 to 100 means the guidance is too loose. Any edit means a new Test Grader run, job and Quality Report.
+7. Difficulty comes from the data and the premise, never from tricks or wording. If wording is the only lever left, the problem is too easy.
+8. Write plainly, as a practitioner: apply `11_human_voice_and_ai_tells.md` to everything drafted. Anything to paste into Horizon goes in its own clean block.
+9. Never write a writer's problem, files, GT, guidance or output into the repository.

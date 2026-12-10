@@ -25,3 +25,19 @@ Answers are concise and inline under T1 to T9 in SKILL.md: an optional lead of o
 Delegation briefs quote the stage's bar, the rule that every criterion must be passed by a correct workbook, the four whole-rubric tests, T1 to T9, and the expert's own text verbatim. Re-verify every finding that drives a DROP, a REWRITE or a NOT READY, and relay one to one without stripping the replacement.
 
 Keep scratch scripts and extracts in the scratchpad directory, and never write task files, rubrics or stage output into the repository.
+
+# Horizon Vertical Data — Problem Authoring
+
+This repository also holds the framework for Horizon, Vertical Data (Investment Finance): a writer builds one problem at a time, with a problem statement, a small data room, a Ground Truth (GT) and grader guidance an AI grader uses to score each model run against the GT. A problem works when runs average below 60% with a real spread, with the difficulty in the data and the premise.
+
+## Route Horizon work to its agent
+
+Whenever the user asks for Horizon idea screening, a problem statement, a data room or GT check, grader guidance drafting or an audit, Test Grader or Quality Report triage, a job run review, a pass or fail prediction, or the close-out write-ups, delegate to the `horizon-vertical-data` agent (`.claude/agents/horizon-vertical-data.md`). The slash commands `/horizon-idea-check`, `/horizon-statement`, `/horizon-files-check`, `/horizon-grading-write`, `/horizon-grading-check`, `/horizon-test-grader`, `/horizon-run-review` and `/horizon-close-out` each set up one stage. Mock problems from the onboarding assessment count as Horizon work.
+
+## Horizon rulebook
+
+The standards live in `skills/horizon-vertical-data/` (symlinked into `.claude/skills/`, and referenced by `rules/horizon-vertical-data.mdc` for Cursor). Before any verdict, load `SKILL.md`, the stage's template in `references/08_output_templates.md`, `references/06_grader_guidance_craft.md` and `references/11_human_voice_and_ai_tells.md`, plus whichever of the others the stage needs.
+
+## Horizon house rules
+
+Rebuild every figure from the data room, never from the GT's cells, and say first if the two disagree. The statement sets the method wherever two professionals would get different numbers, and nothing more: no hints, no reasoning, no data tables. Grader guidance is three parts (deliverable graded, things that matter, critical flags), each check a property the GT passes and the statement asked for, with nothing from the keep-out list in reference 06. Test Grader at 90 or above, below 97. Anything the writer will paste into Horizon goes in its own clean block, checked for typos, stray symbols and file names that do not match. Delegation briefs quote the stage's bar, the keep-out list, T1 to T8 and the writer's own text verbatim. Problems, files, GT, guidance and runs stay out of the repository and out of any outside service.
