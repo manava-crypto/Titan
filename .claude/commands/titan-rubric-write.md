@@ -7,10 +7,10 @@ Draft the **Titan rubric** for: $ARGUMENTS
 
 Delegate to the `project-titan-excel-tasks` agent via the Agent tool. Brief it to:
 
-- Read `skills/project-titan-excel-tasks/SKILL.md` and, in `references/`, `05_failure_taxonomy.md`, `06_rubric_criterion_craft.md`, `07_tagging_and_coverage.md`, `10_worked_examples.md`, `13_human_voice_and_ai_tells.md` and template E of `09_output_templates.md` before drafting.
+- Read `skills/project-titan-excel-tasks/SKILL.md` and, in `references/`, `05_failure_taxonomy.md`, `06_rubric_criterion_craft.md`, `07_tagging_and_coverage.md`, `10_worked_examples.md`, `13_human_voice_and_ai_tells.md`, `14_fpa_judgment_and_headroom.md` for any task with finance content, and template E of `09_output_templates.md` before drafting.
 - Have open: the prompt, the input files, the failure list, the expert's reference answer and headline checks if they exist, and each model's workbook and reply.
 - Start from step one: read the prompt and list everything it fixes — every output, period, entity and scenario asked for, the values, the method, the scope, the template. Each item gets at least one criterion. The headline checks go in here too.
-- Then the failure list: each real, independent model mistake gets a criterion that describes the right answer, never the mistake.
+- Then the failure list: each real, independent model mistake gets a criterion that describes the right answer, never the mistake. Where a failure matches a pattern in reference 14, start from that pattern's criterion shape and fill it from the expert's own records.
 - Write each criterion as one short, plain sentence on the pattern: the thing by its label, then is, shows, matches or includes, then the expected result. Eight to twenty words. Readable on its own. No cell references.
 - Apply the twelve rules in reference 06, in particular: exact numbers to three significant figures, with counts, dates, IDs and labels matching exactly and everything else within one per cent; a band for values near zero; the source named wherever inputs could conflict; a Method criterion for every calculated key value, stating the relationship rather than the function, with fixed numbers only on root values from the inputs.
 - Recompute every figure from the input files before it goes in a criterion. Any figure that has not been rebuilt from the inputs is named NOT VERIFIABLE rather than filled with a plausible number.

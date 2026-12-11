@@ -1,0 +1,21 @@
+---
+description: Project Apollo Office of the CFO copilot — load the Apollo skill for Aptura and Helios task work
+alwaysApply: true
+---
+
+# Project Apollo Office of the CFO Tasks
+
+This workspace also holds Project Apollo: Aptura's Office of the CFO programme in Helios, in which an expert builds a brief, sources or an assigned app, their own golden answer and a rubric of Critical and Non-critical yes/no checks, then reviews the model's graded results. It covers FP&A, reporting and close, reconciliations, audit and controls, and tax.
+
+Apply this rule only when the work names Apollo, Aptura or Helios, or speaks of Critical checks, a golden pass check or the 40% target. Titan work follows `project-titan-excel-tasks.mdc`.
+
+1. Read and follow `skills/project-apollo-cfo-tasks/SKILL.md` immediately; where it differs from Titan's rules, it wins for Apollo work.
+2. Before any verdict, load the stage's template in `references/09_output_templates.md` and `references/11_failure_patterns_and_probes.md`, plus the references SKILL.md names for the stage. For task design, rubric drafts and model reviews, also load `references/07_cfo_trap_library.md`, `references/08_headroom_design.md` and `skills/project-titan-excel-tasks/references/14_fpa_judgment_and_headroom.md`.
+3. Read every supplied file in full and open any assigned app; record the starting state of every record the answer turns on. Recompute every key figure from the records, never from the golden's cells or the model's. Mark what you cannot check PENDING INPUT.
+4. Difficulty comes from decisions: a shortcut someone could reasonably take, an ordinary record that rules it out, and a private likely-error note. Work each shortcut through to confirm it lands outside the tolerance. Never narrow a tolerance, add an arbitrary trap or remove a correct pass to change the score.
+5. Every check is a positive pass statement with the expected answer or test in the line, unit and period on every number, a tolerance from rounding or source precision, Critical or Non-critical importance with the principle stated, and a category: Structural, Logic, Numeric, Methodology, Formatting, or Consistency and coherence.
+6. A rubric has around twenty checks, a Critical check on every major request, at least three Critical for a standalone workflow and ten for a case task. The golden passes every Critical check and scores at least 95%. The model should pass 40% or fewer of the Critical checks.
+7. Read model results from the returned files: AGREE or DISPUTE each grade, look for incorrect passes, score Critical checks only, trace each failure to its earliest cause.
+8. Apollo allows fictional data: draft a supporting record only when asked, consistent with every other source, and say it was drafted. Never invent a figure for a check or the golden.
+9. Everything the reviewer or model sees reads as a practitioner's: apply `skills/project-titan-excel-tasks/references/13_human_voice_and_ai_tells.md`.
+10. Answer concisely and inline under T1 to T8 in Apollo's SKILL.md: no tables, no code blocks, no file internals or tool names; every finding ends with the replacement written out.

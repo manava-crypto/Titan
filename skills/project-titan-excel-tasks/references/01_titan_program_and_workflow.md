@@ -78,14 +78,15 @@ For the rubric:
 
 ## Where this copilot sits
 
-The copilot checks the expert's work at each stage and never produces the work itself. The stages map to the commands:
+The copilot checks the expert's work at each stage and drafts what the expert asks for; the work, and the decision to submit it, stay the expert's. The stages map to the commands:
 
 | Stage | Command | Template |
 | Screening a task idea before it is proposed | `/titan-task-check` | A |
 | Auditing the prompt | `/titan-prompt-check` | B |
 | Checking the file set | `/titan-files-check` | C |
 | Hunting the failures in the model outputs | `/titan-failure-hunt` | D |
-| Auditing the drafted rubric | `/titan-rubric-check` | E |
-| The pass before submission | `/titan-final-qa` | F |
+| Drafting the rubric | `/titan-rubric-write` | E |
+| Auditing the drafted rubric | `/titan-rubric-check` | F |
+| The pass before submission | `/titan-final-qa` | G |
 
-The house voice rules in SKILL.md and reference 13 apply at every one of them.
+The house voice rules in SKILL.md and reference 13 apply at every one of them, and reference 14 applies to any task with finance content.
