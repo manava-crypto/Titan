@@ -53,6 +53,7 @@ Breaks worth making, chosen to match the failure modes in reference 05:
 - Add a helper tab the recipient would have to delete.
 - Insert a row above a value a criterion names, to see whether any criterion was written against a cell reference.
 - Change the reply so it claims something the workbook does not show.
+- On a finance task: average a ratio across periods or segments, sum a stock, smooth a cash lump into equal weeks, add back D&A without expensing it, leave intercompany in, wire the downside into the base case (reference 14 Part 6).
 - Rebuild the same answer in a different but defensible layout. (This one should *pass*; if it fails, a criterion is over-specified.)
 
 **Test scenario independence.** Where the workbook carries scenarios, perturb a downside input and confirm the base-case outputs do not move. A model that has wired the cases together gives the right base-case number today and a wrong one the moment anybody switches case.

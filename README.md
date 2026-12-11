@@ -1,6 +1,8 @@
 # Project Titan — Excel Task Authoring Framework
 
-Project Titan is a programme in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria that scores each model's attempt. This repository is the operating kit for that work: an agent, a skill, seven stage commands and thirteen references, built from the Titan task guide, the Titan rubric guide and the Excel rubric one-pager, with the Stellantis credit model repair as the worked fix-task example.
+Project Titan is a programme in which an expert builds a real Excel job that leading AI models get wrong, then writes a rubric of pass/fail criteria that scores each model's attempt. This repository is the operating kit for that work: an agent, a skill, seven stage commands and fourteen references, built from the Titan task guide, the Titan rubric guide and the Excel rubric one-pager, with the Stellantis credit model repair as the worked fix-task example.
+
+It also carries a second kit for Project Apollo, Aptura's Office of the CFO programme run in Helios: its own agent, skill, eight stage commands and twelve references, built from the Apollo expert guide. Both kits draw on a shared FP&A judgment reference distilled from openfpa, so the tasks they help build get their difficulty from finance decisions rather than volume.
 
 ## How Titan works
 
@@ -59,6 +61,29 @@ Fair and hard pull against each other. If two experts could defend different ans
 
 **Everything has to read as expert-built.** The prompt, the scenario, every input file, the workbook and the criteria. Reference 13 lists what reads as generated — in prose and in a workbook's structure, formatting, data and file properties — and what a real working file carries instead.
 
+**Difficulty comes from decisions, not volume.** On finance work, reference 14 gives thirty-four patterns where models take a shortcut — a month that is not closed, a seam between sources, a ratio averaged instead of recomputed, cash lumps smoothed into weeks, an impairment run through the operating story, intercompany left in, a facility sized without its buffer or timing — and the materiality test: work the shortcut's answer, and if it lands inside the tolerance, the trap catches nothing.
+
+## Project Apollo
+
+Apollo experts take an approved proposal through Write the task, Review the task and QA the task in Helios: a brief, 10 to 50 source files or an assigned app (Xero, Coupa, Salesforce Sales Cloud, SharePoint, Workday HCM, MockERP), their own golden answer, and a rubric of yes/no checks. It covers FP&A, reporting and close, reconciliations, audit and controls, and tax.
+
+It differs from Titan in ways the copilot keeps apart. Checks carry Critical or Non-critical importance and one of six categories, and each Critical check states its principle. Tolerances come from rounding or source precision. The golden must pass every Critical check and score at least 95%. The model should pass 40% or fewer of the Critical checks, reached only through decisions — never by narrowing a tolerance, adding an arbitrary trap or removing a correct pass. Around twenty checks, with at least three Critical for a standalone workflow and ten for a case task. Each trap has a private likely-error note: the shortcut, the evidence that rules it out, the correct treatment and what would change.
+
+| Stage | Command | What it does |
+|---|---|---|
+| Task design | `/apollo-task-design` | Chooses the load-bearing and independent decisions, walks each through the sources, writes the likely-error notes, runs the materiality test and the pre-run estimate against 40% |
+| Brief check | `/apollo-prompt-check` | Vague request, walkthrough, unclear edit, hidden expectations; the replacement wording |
+| Sources and app | `/apollo-sources-check` | Access, trap evidence in the version the model sees, entity-period-unit consistency, starting state, 10 to 50 files, sanitisation |
+| Golden check | `/apollo-golden-check` | Completeness, traceability, one source version, cross-file agreement, the 95% golden pass check |
+| Rubric draft | `/apollo-rubric-write` | Critical checks for every major request and every likely-error note, deliverable checks, justified tolerances |
+| Rubric check | `/apollo-rubric-check` | KEEP, REWRITE or DROP on every check, then coverage, minimums, bundling, hidden preferences, alternatives |
+| Model review | `/apollo-model-review` | AGREE or DISPUTE each grade, incorrect passes, the Critical score against 40%, root causes, what to add and rerun |
+| Ready to submit | `/apollo-final-qa` | The guide's six ready-to-submit items, ticked from evidence |
+
+## Where the FP&A material comes from
+
+Reference 14 and Apollo's trap library are distilled from openfpa, an agent workbench for FP&A: its CFO judgment layer, its executable diagnostics (unclosed-month margin spikes, opening working-capital seams, unfinanced cash troughs, EBITDA-to-cash gaps, unmapped accounts), its 13-week cash and close workflows, its segment roll-up and divestiture work on Fox Factory's public filings, and its back-testing discipline. The Python kernel, command line and company-memory machinery did not carry across: a model in these programmes cannot run them, and they are about doing FP&A rather than authoring tasks. The worked examples in Apollo reference 10 recompute openfpa's 13-week schedule and Fox Factory's segment figures from source.
+
 ## Repository structure
 
 ```text
@@ -67,7 +92,8 @@ project-titan/
 ├── CLAUDE.md                           # routing and house rules
 ├── .claude/
 │   ├── agents/
-│   │   └── project-titan-excel-tasks.md
+│   │   ├── project-titan-excel-tasks.md
+│   │   └── project-apollo-cfo-tasks.md
 │   ├── commands/                       # one slash command per stage
 │   │   ├── titan-task-check.md
 │   │   ├── titan-prompt-check.md
@@ -75,28 +101,47 @@ project-titan/
 │   │   ├── titan-failure-hunt.md
 │   │   ├── titan-rubric-write.md
 │   │   ├── titan-rubric-check.md
-│   │   └── titan-final-qa.md
+│   │   ├── titan-final-qa.md
+│   │   └── apollo-*.md                 # eight Apollo stage commands
 │   └── skills/
-│       └── project-titan-excel-tasks -> ../../skills/project-titan-excel-tasks
+│       ├── project-titan-excel-tasks -> ../../skills/project-titan-excel-tasks
+│       └── project-apollo-cfo-tasks -> ../../skills/project-apollo-cfo-tasks
 ├── rules/
-│   └── project-titan-excel-tasks.mdc   # Cursor rule, always applied
+│   ├── project-titan-excel-tasks.mdc   # Cursor rule for Titan work
+│   └── project-apollo-cfo-tasks.mdc    # Cursor rule for Apollo work
 └── skills/
-    └── project-titan-excel-tasks/
-        ├── SKILL.md                    # operative rules for every stage
+    ├── project-titan-excel-tasks/
+    │   ├── SKILL.md                    # operative rules for every stage
+    │   └── references/
+    │       ├── 01_titan_program_and_workflow.md     # pipeline, scoring, hand-overs
+    │       ├── 02_task_design_standards.md          # Real, Fair, Hard; the three types
+    │       ├── 03_prompt_standards.md               # say, leave out, worked contrasts
+    │       ├── 04_file_preparation_and_integrity.md # sanitisation, provenance, tricks
+    │       ├── 05_failure_taxonomy.md               # six modes, five areas, four categories
+    │       ├── 06_rubric_criterion_craft.md         # the pattern and the twelve rules
+    │       ├── 07_tagging_and_coverage.md           # tags, four questions, coverage matrix
+    │       ├── 08_rubric_stress_tests.md            # shortcuts, broken copies, last tests
+    │       ├── 09_output_templates.md               # templates A to H
+    │       ├── 10_worked_examples.md                # Series A cap table; Stellantis repair
+    │       ├── 11_failure_patterns_and_lessons.md   # how rubrics go wrong; probe battery
+    │       ├── 12_checklists.md                     # task, rubric and final QA checklists
+    │       ├── 13_human_voice_and_ai_tells.md       # making everything read as expert-built (shared)
+    │       └── 14_fpa_judgment_and_headroom.md      # finance patterns, headroom levers (shared)
+    └── project-apollo-cfo-tasks/
+        ├── SKILL.md                    # Apollo rules, and where they differ from Titan
         └── references/
-            ├── 01_titan_program_and_workflow.md     # pipeline, scoring, hand-overs
-            ├── 02_task_design_standards.md          # Real, Fair, Hard; the three types
-            ├── 03_prompt_standards.md               # say, leave out, worked contrasts
-            ├── 04_file_preparation_and_integrity.md # sanitisation, provenance, tricks
-            ├── 05_failure_taxonomy.md               # six modes, five areas, four categories
-            ├── 06_rubric_criterion_craft.md         # the pattern and the twelve rules
-            ├── 07_tagging_and_coverage.md           # tags, four questions, coverage matrix
-            ├── 08_rubric_stress_tests.md            # shortcuts, broken copies, last tests
-            ├── 09_output_templates.md               # templates A to H
-            ├── 10_worked_examples.md                # Series A cap table; Stellantis repair
-            ├── 11_failure_patterns_and_lessons.md   # how rubrics go wrong; probe battery
-            ├── 12_checklists.md                     # task, rubric and final QA checklists
-            └── 13_human_voice_and_ai_tells.md       # making everything read as expert-built
+            ├── 01_apollo_programme_and_workflow.md  # Helios flow, QC labels, bars, reruns
+            ├── 02_access_sources_and_apps.md        # apps by area, one decision walked, files
+            ├── 03_request_and_fair_traps.md         # clear request, fair trap, likely-error note
+            ├── 04_golden_answer.md                  # single and multi-golden, the 95% pass check
+            ├── 05_rubric_checks.md                  # six steps, importance, categories, deliverables
+            ├── 06_model_results_and_score.md        # disputes, the 40% score, root causes
+            ├── 07_cfo_trap_library.md               # fair traps by area of work
+            ├── 08_headroom_design.md                # assembling decisions under the 40% target
+            ├── 09_output_templates.md               # templates A to I
+            ├── 10_worked_examples.md                # guide check; 13-week cash; segment reporting
+            ├── 11_failure_patterns_and_probes.md    # how Apollo work goes wrong; probe battery
+            └── 12_checklists.md                     # stage gates and the six submit items
 ```
 
 ## Using it
@@ -107,8 +152,14 @@ In Claude Code, open this repository, type the stage command and attach the pack
 /titan-rubric-check
 ```
 
-Elsewhere, the skill and its references are self-contained: point any agent at `skills/project-titan-excel-tasks/SKILL.md` and it will load what each stage needs. For Cursor, `rules/project-titan-excel-tasks.mdc` applies automatically.
+```bash
+/apollo-task-design
+```
+
+Elsewhere, point any agent at `skills/project-titan-excel-tasks/SKILL.md` or `skills/project-apollo-cfo-tasks/SKILL.md` and it will load what each stage needs; Apollo also reads Titan references 04, 13 and 14, so keep the two skill folders together. For Cursor, the two rules in `rules/` apply automatically, each to its own programme's work.
 
 ## Sources
 
 Built from the Titan task guide (eight sections: the idea, a good task, task types, the prompt, example, model failures, files, before you submit), the Titan rubric guide (nine sections: what a rubric is, five habits, what good looks like, four steps, find the failures, write each criterion, tag each criterion, good versus bad, before you submit), and the Excel failures and good rubrics one-pager (five failure areas, good versus weak criteria, the two criterion types, how many criteria). The Stellantis credit model repair supplies the worked fix-task example and the screening lessons in reference 11.
+
+Apollo is built from the Aptura Office of the CFO expert guide for Project Apollo (ten sections: the approved proposal, what the model can access, a clear request and a fair trap, the human answer, what a rubric is, spotting a weak check, checks that fit the deliverable, the Helios checks, a score above target, and ready to submit). The shared FP&A judgment reference is distilled from openfpa (MIT), as described above.

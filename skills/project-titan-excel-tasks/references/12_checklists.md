@@ -17,6 +17,7 @@ Hand-over lists, in the guides' own order. Each is a gate, not a suggestion.
 - [ ] **Provenance stated** for each file.
 - [ ] **No leakage in the solver's copy.** No correct figure beside the defect it would expose, no change log, no checks block, no open-items list, no explanatory notes, no comments, no defined names.
 - [ ] **Nothing invented.** No figure, rate, price or contractual term that is not in the pack.
+- [ ] **Difficulty rests on decisions, not volume** (finance tasks). Each trap is a pattern in reference 14 with its evidence in ordinary records, the shortcut's answer falls outside the agreed tolerance, and any forecast has its posture, growth basis, days basis and policies fixed in the prompt or files.
 - [ ] **Voice and build checked** against reference 13, on the prompt, the scenario and every file.
 
 ---
